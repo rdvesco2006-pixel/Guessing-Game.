@@ -1,31 +1,119 @@
-﻿
-Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36414.22 d17.14
-MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Number_Guessing_Game", "Number_Guessing_Game.vcxproj", "{2B2F88C2-E6D1-4511-82F9-5742985B4A02}"
-EndProject
-Global
-	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|x64 = Debug|x64
-		Debug|x86 = Debug|x86
-		Release|x64 = Release|x64
-		Release|x86 = Release|x86
-	EndGlobalSection
-	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{2B2F88C2-E6D1-4511-82F9-5742985B4A02}.Debug|x64.ActiveCfg = Debug|x64
-		{2B2F88C2-E6D1-4511-82F9-5742985B4A02}.Debug|x64.Build.0 = Debug|x64
-		{2B2F88C2-E6D1-4511-82F9-5742985B4A02}.Debug|x86.ActiveCfg = Debug|Win32
-		{2B2F88C2-E6D1-4511-82F9-5742985B4A02}.Debug|x86.Build.0 = Debug|Win32
-		{2B2F88C2-E6D1-4511-82F9-5742985B4A02}.Release|x64.ActiveCfg = Release|x64
-		{2B2F88C2-E6D1-4511-82F9-5742985B4A02}.Release|x64.Build.0 = Release|x64
-		{2B2F88C2-E6D1-4511-82F9-5742985B4A02}.Release|x86.ActiveCfg = Release|Win32
-		{2B2F88C2-E6D1-4511-82F9-5742985B4A02}.Release|x86.Build.0 = Release|Win32
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {4C25D1D7-D832-4F95-97E8-7797C9381DE3}
-	EndGlobalSection
-EndGlobal
+/*******************************************************************************
+* Program Name: Number_Guessing_Game
+* Created Date: 9/21/25-9/28/25
+* Created By: Ryan Vesco
+* Purpose: Program generates a random number between 1 and 100 and the user has 5 guesses to try and figure out the random 'secret' number
+* Acknowledgements: Mr.Polen
+*******************************************************************************/
+
+/*******************************************************************************
+* Function Name: main()
+* Parameters: None
+* Return Value: int
+* Purpose: Generates a random number between 1 and 100 and the user has 5 guesses to try and figure out the random 'secret' number
+*******************************************************************************/
+#include <iostream>                                                               //These allow me to have all the functions necessary to complete the project
+#include <iomanip>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()                                                                         //Main Functions used for the program
+{
+
+	cout << "Welcome to the number guessing game!\n" << endl
+		<< "The computer is going to select a random number between 1 and 100 \n"
+		<< "it will then be your job to try and guess this secret "
+		<< "number.\nYou will be allowed 5 tries before you lose.\n" << endl;     //Tell the user to choose a number between 1 and 100
+
+	double winning_number;                                                         //The winning number variable
+	int offset = 1;                                                                //makes the range start at 1 instead of 0
+	int range = 100;                                                               //total number you can choose from
+	srand((unsigned)time(NULL));                                                   //Makes a random number each different time
+	winning_number = offset + (rand() % range);                                    //Generates a random number between 1 and 100
+
+	double count = 1;                                                              //Keeps track of how many tries the user has
+
+	while (count < 6)                                                              //Loop to allow the user to guess up to 5 times taking one count off every valid guess
+	{
+		double guesses_left = 5 - count;
+		cout << "\nPlease enter your guess... ";
+		double guess;
+		cin >> guess;                                                              //Place for user to input their guess
+
+
+
+		if (guess > 100)                                                           //Validation to make sure the user enters a number below 100, makes a guess not go away
+		{
+			cout << "Your guess is out of range, please try again;"
+				<< "You have " << guesses_left + 1 << " tries left\n";
+		}
+		else if (guess < 1)                                                        //Validation to make sure the user enters a number above 1, makes a guess not go away
+		{
+			cout << "Your guess is out of range, please try again"
+				<< "You have " << guesses_left + 1 << " tries left\n";
+
+			while (cin.fail() == true)                                             //Validation to make sure the user enters an actual number
+			{
+				cout << "\n\nPlease enter a real number between 1 and 100, not a character\nThen your allowed to keep going: ";
+				cin.clear();
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+				cin >> guess;
+			}
+		}
+		else if (guess < winning_number)                                           //Checks if the guess is too low and lets user know so, makes a guess go away
+		{
+			cout << "Your guess is too low."
+				<< "You have " << guesses_left << " tries left\n";
+			count++;
+		}
+		else if (guess > winning_number)                                           //Checks if the guess is too high and lets user know so, makes a guess go away
+		{
+			cout << "Your guess is too high."
+				<< "You have " << guesses_left << " tries left\n";
+			count++;
+		}
+		else if (guess == winning_number)                                          //Checks if the guess is correct
+		{
+			if (count == 1)                                                        //Lets the user know how many tries it took to get the correct answer if they guess it
+			{
+				cout << "WOWWWWWWW!!! You got it on the first try, the correct number " << winning_number;          //If user guesses it on the first try
+				cout << "\n\n";
+				break;
+			}
+			else if (count == 2)
+			{
+				cout << "You Win! You got it on the second try, the correct number was " << winning_number;      //If user guesses it on the second try
+				cout << "\n\n";
+				break;
+			}
+			else if (count == 3)
+			{
+				cout << "You Win! You got it the third try, the correct number was " << winning_number;          //If user guesses it on the third try
+				cout << "\n\n";
+				break;
+			}
+			else if (count == 4)
+			{
+				cout << "You Win! You got it the fourth try, the correct number was " << winning_number;         //If user guesses it on the fourth try
+				cout << "\n\n";
+				break;
+			}
+			else if (count == 5)
+			{
+				cout << "You Win, you got it on your fifth and final try, the correct number was " << winning_number;      //If user guesses it on the fifth and final try
+				cout << "\n\n";
+				break;
+			}
+		}
+
+		if (count == 6)                                                                                          //If the user used all their guesses and fails, also reveals the correct answer
+		{
+			cout << "You failed, better luck next time\n\n\n\n"
+				<< "The correct number was..." << winning_number << "\n\n\n\n\n";
+
+			return 0;
+		}
+
+	}
+}
